@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "equilibriopro",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Referência ao próprio Worker (exigida pelo OpenNext). O nome deve ser igual ao "name" acima.
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "equilibriopro"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+  // As variáveis (SUPABASE_URL, SUPABASE_SECRET_KEY, APP_URL...) são cadastradas
+  // no painel da Cloudflare, nunca aqui. Veja o README.
+}
