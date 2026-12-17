@@ -95,17 +95,17 @@ export default function Transacoes() {
         </select>
       </div>
 
-      <div className="kpi-grid" style={{ gridTemplateColumns: "repeat(3, 1fr)" }}>
+      <div className="kpi-grid kpi-3">
         <div className="card kpi">
-          <div className="kpi-label">Entradas</div>
+          <div className="kpi-label"><span className="tile c-green"><Icon name="arrowUp" size={18} /></span> Entradas</div>
           <div className="kpi-value in">{money(income)}</div>
         </div>
         <div className="card kpi">
-          <div className="kpi-label">Saídas</div>
+          <div className="kpi-label"><span className="tile c-coral"><Icon name="arrowDown" size={18} /></span> Saídas</div>
           <div className="kpi-value out">{money(expense)}</div>
         </div>
         <div className="card kpi">
-          <div className="kpi-label">Resultado</div>
+          <div className="kpi-label"><span className="tile c-teal"><Icon name="wallet" size={18} /></span> Resultado</div>
           <div className={`kpi-value ${income - expense < 0 ? "out" : ""}`}>{money(round(income - expense))}</div>
         </div>
       </div>

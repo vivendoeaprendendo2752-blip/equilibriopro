@@ -1,14 +1,21 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { HeroIllustration } from "@/components/Illustrations";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 const features = [
-  { icon: "list", title: "Entradas e saídas", text: "Registre cada movimentação em segundos, com categoria e data. Busque e filtre quando precisar." },
-  { icon: "wallet", title: "Orçamentos por categoria", text: "Defina quanto quer gastar em cada área e veja, com uma barra simples, quanto já usou no mês." },
-  { icon: "target", title: "Metas de economia", text: "Reserva de emergência, viagem, carro novo: acompanhe quanto falta e registre cada depósito." },
-  { icon: "chart", title: "Relatórios claros", text: "Veja para onde vai o seu dinheiro, por categoria e mês a mês, sem planilhas complicadas." },
-  { icon: "lock", title: "Seus dados protegidos", text: "Senhas criptografadas, conexão segura e cada pessoa vê apenas os próprios dados." },
-  { icon: "download", title: "Seus dados são seus", text: "Exporte tudo quando quiser e exclua a conta com um clique, como manda a LGPD." },
+  { icon: "list", color: "c-teal", title: "Entradas e saídas", text: "Registre cada movimentação em segundos, com categoria e data. Busque e filtre quando precisar." },
+  { icon: "wallet", color: "c-sun", title: "Orçamentos por categoria", text: "Defina quanto quer gastar em cada área e veja, com uma barra simples, quanto já usou no mês." },
+  { icon: "target", color: "c-coral", title: "Metas de economia", text: "Reserva de emergência, viagem, carro novo: acompanhe quanto falta e registre cada depósito." },
+  { icon: "chart", color: "c-violet", title: "Relatórios claros", text: "Veja para onde vai o seu dinheiro, por categoria e mês a mês, sem planilhas complicadas." },
+  { icon: "lock", color: "c-green", title: "Seus dados protegidos", text: "Senhas criptografadas, conexão segura e cada pessoa vê apenas os próprios dados." },
+  { icon: "download", color: "c-teal", title: "Seus dados são seus", text: "Exporte tudo quando quiser e exclua a conta com um clique, como manda a LGPD." },
+];
+
+const steps = [
+  { color: "c-teal", title: "Crie sua conta", text: "Leva menos de um minuto e não pede cartão de crédito." },
+  { color: "c-sun", title: "Anote o que entra e sai", text: "Salário, mercado, contas... cada lançamento com sua categoria." },
+  { color: "c-coral", title: "Veja tudo com clareza", text: "Orçamentos, metas e relatórios mostram o caminho para o equilíbrio." },
 ];
 
 const faqs = [
@@ -46,8 +53,12 @@ export default function Home() {
         <section className="hero">
           <div className="container hero-grid">
             <div>
-              <span className="badge badge-pro">Controle financeiro pessoal</span>
-              <h1 style={{ marginTop: 16 }}>Seu dinheiro em equilíbrio, sem complicação.</h1>
+              <span className="badge badge-sun">
+                <Icon name="sparkle" size={14} /> Controle financeiro pessoal
+              </span>
+              <h1 style={{ marginTop: 16 }}>
+                Seu dinheiro em <span className="hl">equilíbrio</span>, sem complicação.
+              </h1>
               <p className="lead">
                 Saiba quanto entra, quanto sai e para onde vai cada real. Crie orçamentos, acompanhe metas e tome decisões
                 com tranquilidade.
@@ -60,63 +71,34 @@ export default function Home() {
                   Ver recursos
                 </Link>
               </div>
-              <p className="muted small">Sem cartão de crédito. Leva menos de um minuto.</p>
-            </div>
-            <div className="card preview" aria-label="Exemplo do painel">
-              <div className="kpis">
-                <div className="kpi">
-                  <span>Saldo</span>
-                  <strong>R$ 3.482,10</strong>
-                </div>
-                <div className="kpi">
-                  <span>Entradas</span>
-                  <strong className="in">R$ 5.200,00</strong>
-                </div>
-                <div className="kpi">
-                  <span>Saídas</span>
-                  <strong className="out">R$ 1.717,90</strong>
-                </div>
-              </div>
-              {[
-                ["Moradia", 84, "R$ 1.450,00"],
-                ["Alimentação", 56, "R$ 745,10"],
-                ["Transporte", 22, "R$ 260,00"],
-                ["Lazer", 12, "R$ 148,50"],
-              ].map(([name, pct, value]) => (
-                <div className="cat-row" key={name as string}>
-                  <span>{name}</span>
-                  <div className="progress">
-                    <div style={{ width: `${pct}%` }} />
-                  </div>
-                  <span className="small muted">{value}</span>
-                </div>
-              ))}
-              <div style={{ marginTop: 14 }} className="list-item">
-                <span style={{ display: "flex", gap: 10, alignItems: "center" }}>
-                  <span className="goal-icon">
-                    <Icon name="shield" />
-                  </span>
-                  <span>
-                    <strong>Reserva de emergência</strong>
-                    <br />
-                    <span className="small muted">R$ 4.200 de R$ 15.000</span>
-                  </span>
+              <div className="hero-points">
+                <span>
+                  <Icon name="check" size={16} /> Sem cartão de crédito
                 </span>
-                <span className="badge badge-pro">28%</span>
+                <span>
+                  <Icon name="check" size={16} /> Pronto em 1 minuto
+                </span>
+                <span>
+                  <Icon name="check" size={16} /> Celular e computador
+                </span>
               </div>
+            </div>
+            <div className="hero-art">
+              <HeroIllustration />
             </div>
           </div>
         </section>
 
         <section className="section section-alt" id="recursos">
           <div className="container">
+            <span className="eyebrow">Recursos</span>
             <h2 className="title">Tudo o que você precisa, nada que atrapalhe</h2>
             <p className="subtitle">Ferramentas simples para entender e organizar sua vida financeira.</p>
             <div className="features">
               {features.map((f) => (
                 <div className="card feature" key={f.title}>
-                  <span className="feature-icon">
-                    <Icon name={f.icon} size={20} />
+                  <span className={`tile feature-icon ${f.color}`}>
+                    <Icon name={f.icon} size={22} />
                   </span>
                   <h3>{f.title}</h3>
                   <p>{f.text}</p>
@@ -126,12 +108,33 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section" id="precos">
+        <section className="section">
           <div className="container">
+            <span className="eyebrow">Como funciona</span>
+            <h2 className="title">Três passos para respirar aliviado</h2>
+            <p className="subtitle">Sem planilhas, sem termos difíceis. Só o que importa.</p>
+            <div className="steps">
+              {steps.map((s, i) => (
+                <div className="card step" key={s.title}>
+                  <span className={`step-num ${s.color}`}>{i + 1}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section section-alt" id="precos">
+          <div className="container">
+            <span className="eyebrow">Preços</span>
             <h2 className="title">Preços simples</h2>
             <p className="subtitle">Comece grátis. Mude para o Pro quando quiser mais.</p>
             <div className="pricing">
               <div className="card price-card">
+                <span className="tile c-sun" style={{ marginBottom: 10 }}>
+                  <Icon name="wallet" size={22} />
+                </span>
                 <h3>Grátis</h3>
                 <div className="price">
                   R$ 0 <small>/ para sempre</small>
@@ -151,6 +154,9 @@ export default function Home() {
                 </Link>
               </div>
               <div className="card price-card featured">
+                <span className="tile c-teal" style={{ marginBottom: 10 }}>
+                  <Icon name="star" size={22} />
+                </span>
                 <h3>
                   Pro <span className="badge badge-pro">Recomendado</span>
                 </h3>
@@ -173,8 +179,9 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section section-alt" id="perguntas">
+        <section className="section" id="perguntas">
           <div className="container">
+            <span className="eyebrow">Dúvidas</span>
             <h2 className="title">Perguntas frequentes</h2>
             <p className="subtitle">Ficou alguma dúvida? Talvez a resposta esteja aqui.</p>
             <div className="faq">
@@ -188,13 +195,17 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section cta">
+        <section className="section" style={{ paddingTop: 0 }}>
           <div className="container">
-            <h2 className="title">Comece hoje a cuidar melhor do seu dinheiro</h2>
-            <p className="subtitle">Crie sua conta grátis e veja suas finanças com clareza em poucos minutos.</p>
-            <Link href="/criar-conta" className="btn btn-primary btn-lg">
-              Criar conta grátis
-            </Link>
+            <div className="cta-band">
+              <span className="blob" style={{ width: 220, height: 220, left: -60, top: -80, background: "rgba(255,255,255,.12)" }} />
+              <span className="blob" style={{ width: 140, height: 140, right: -30, bottom: -40, background: "rgba(255,201,60,.35)" }} />
+              <h2>Comece hoje a cuidar melhor do seu dinheiro</h2>
+              <p>Crie sua conta grátis e veja suas finanças com clareza em poucos minutos.</p>
+              <Link href="/criar-conta" className="btn btn-lg">
+                Criar conta grátis
+              </Link>
+            </div>
           </div>
         </section>
       </main>

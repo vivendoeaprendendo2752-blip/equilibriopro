@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Icon } from "@/components/Icon";
 import { BarChart } from "@/components/app/BarChart";
 import { useStore } from "@/components/app/store";
 import { Empty, Loading, PageHead, Progress } from "@/components/app/ui";
@@ -41,19 +42,19 @@ export default function Relatorios() {
         <>
           <div className="kpi-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))" }}>
             <div className="card kpi">
-              <div className="kpi-label">Entradas no período</div>
+              <div className="kpi-label"><span className="tile c-green"><Icon name="arrowUp" size={18} /></span> Entradas no período</div>
               <div className="kpi-value in">{money(income)}</div>
             </div>
             <div className="card kpi">
-              <div className="kpi-label">Saídas no período</div>
+              <div className="kpi-label"><span className="tile c-coral"><Icon name="arrowDown" size={18} /></span> Saídas no período</div>
               <div className="kpi-value out">{money(expense)}</div>
             </div>
             <div className="card kpi">
-              <div className="kpi-label">Resultado</div>
+              <div className="kpi-label"><span className="tile c-teal"><Icon name="wallet" size={18} /></span> Resultado</div>
               <div className={`kpi-value ${income - expense < 0 ? "out" : ""}`}>{money(round(income - expense))}</div>
             </div>
             <div className="card kpi">
-              <div className="kpi-label">Média de gastos por mês</div>
+              <div className="kpi-label"><span className="tile c-violet"><Icon name="chart" size={18} /></span> Média de gastos por mês</div>
               <div className="kpi-value">{money(round(expense / period))}</div>
             </div>
           </div>
@@ -77,7 +78,7 @@ export default function Relatorios() {
                 cats.map((c) => (
                   <div className="cat-row" key={c.category}>
                     <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.category}</span>
-                    <Progress value={c.total} max={cats[0].total} />
+                    <Progress value={c.total} max={cats[0].total} plain />
                     <span className="small nowrap">
                       {money(c.total)} <span className="muted">({percent(c.total, catTotal)}%)</span>
                     </span>

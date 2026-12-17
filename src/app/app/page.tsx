@@ -70,27 +70,27 @@ export default function Overview() {
       </p>
 
       <div className="kpi-grid">
-        <div className="card kpi">
+        <div className="card kpi kpi-hero">
           <div className="kpi-label">
-            <Icon name="wallet" size={16} /> Saldo total
+            <span className="tile"><Icon name="wallet" size={18} /></span> Saldo total
           </div>
           <div className={`kpi-value ${balance < 0 ? "out" : ""}`}>{money(balance)}</div>
         </div>
         <div className="card kpi">
           <div className="kpi-label">
-            <Icon name="arrowUp" size={16} /> Entradas do mês
+            <span className="tile c-green"><Icon name="arrowUp" size={18} /></span> Entradas do mês
           </div>
           <div className="kpi-value in">{money(income)}</div>
         </div>
         <div className="card kpi">
           <div className="kpi-label">
-            <Icon name="arrowDown" size={16} /> Saídas do mês
+            <span className="tile c-coral"><Icon name="arrowDown" size={18} /></span> Saídas do mês
           </div>
           <div className="kpi-value out">{money(expense)}</div>
         </div>
         <div className="card kpi">
           <div className="kpi-label">
-            <Icon name="target" size={16} /> Economia do mês
+            <span className="tile c-sun"><Icon name="target" size={18} /></span> Economia do mês
           </div>
           <div className="kpi-value">{income > 0 ? `${savingsRate}%` : "–"}</div>
           <div className="small muted">{money(round(income - expense))}</div>
@@ -147,7 +147,7 @@ export default function Overview() {
               categories.map((c) => (
                 <div className="cat-row" key={c.category}>
                   <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.category}</span>
-                  <Progress value={c.total} max={categories[0].total} />
+                  <Progress value={c.total} max={categories[0].total} plain />
                   <span className="small muted nowrap">{money(c.total)}</span>
                 </div>
               ))

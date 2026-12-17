@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { Icon } from "@/components/Icon";
+import { EmptyIllustration } from "@/components/Illustrations";
 
 export function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   useEffect(() => {
@@ -47,9 +48,7 @@ export function Loading() {
 export function Empty({ icon, title, text, children }: { icon: string; title: string; text: string; children?: React.ReactNode }) {
   return (
     <div className="empty">
-      <span className="empty-icon">
-        <Icon name={icon} size={22} />
-      </span>
+      <EmptyIllustration variant={(["list", "wallet", "target", "chart", "sparkle"].includes(icon) ? icon : "list") as "list"} />
       <h3 style={{ color: "var(--text)" }}>{title}</h3>
       <p>{text}</p>
       {children}
@@ -71,9 +70,10 @@ export function UpgradeBanner({ text }: { text: string }) {
   );
 }
 
-export function Progress({ value, max }: { value: number; max: number }) {
+/** plain: só mostra a proporção, sem cores de alerta (usado em comparações entre categorias). */
+export function Progress({ value, max, plain = false }: { value: number; max: number; plain?: boolean }) {
   const pct = max > 0 ? Math.min(100, (value / max) * 100) : 0;
-  const state = max > 0 && value > max ? "over" : pct >= 80 ? "warn" : "";
+  const state = plain ? "" : max > 0 && value > max ? "over" : pct >= 80 ? "warn" : "";
   return (
     <div className={`progress ${state}`} role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
       <div style={{ width: `${pct}%` }} />

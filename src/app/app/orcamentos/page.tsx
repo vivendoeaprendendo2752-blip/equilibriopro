@@ -84,7 +84,12 @@ export default function Orcamentos() {
             return (
               <div className="card" key={b.id}>
                 <div className="card-title">
-                  <h3>{b.category}</h3>
+                  <span style={{ display: "flex", gap: 10, alignItems: "center", minWidth: 0 }}>
+                    <span className={`tile ${["c-sun", "c-teal", "c-violet", "c-coral", "c-green"][data.budgets.indexOf(b) % 5]}`}>
+                      <Icon name="wallet" size={20} />
+                    </span>
+                    <h3 style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{b.category}</h3>
+                  </span>
                   <div>
                     <button className="icon-btn" onClick={() => setEditing(b)} aria-label={`Editar orçamento de ${b.category}`}>
                       <Icon name="edit" size={16} />
@@ -94,7 +99,7 @@ export default function Orcamentos() {
                     </button>
                   </div>
                 </div>
-                <div style={{ fontSize: 22, fontWeight: 700 }}>{money(spent)}</div>
+                <div style={{ fontSize: 26, fontWeight: 900 }}>{money(spent)}</div>
                 <div className="small muted" style={{ marginBottom: 10 }}>
                   de {money(b.limit)} ({percent(spent, b.limit)}%)
                 </div>

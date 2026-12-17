@@ -1,3 +1,5 @@
+import { Icon } from "./Icon";
+import { AuthIllustration } from "./Illustrations";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -11,7 +13,21 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <main className="auth-wrap">
-        <div className="card auth-card">{children}</div>
+        <div className="auth-split">
+          <aside className="auth-panel" aria-hidden="true">
+            <AuthIllustration />
+            <h2>Seu dinheiro organizado, sem estresse.</h2>
+            <p>Entradas, saídas, orçamentos e metas num só lugar, do jeito mais simples possível.</p>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8, fontWeight: 700 }}>
+              {["Comece grátis, sem cartão", "Funciona no celular e no computador", "Seus dados protegidos"].map((t) => (
+                <span key={t} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <Icon name="check" size={18} /> {t}
+                </span>
+              ))}
+            </div>
+          </aside>
+          <div className="auth-card">{children}</div>
+        </div>
       </main>
     </>
   );

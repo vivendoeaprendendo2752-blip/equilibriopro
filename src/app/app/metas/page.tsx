@@ -81,7 +81,7 @@ export default function Metas() {
               <div className="card" key={g.id}>
                 <div className="card-title">
                   <span style={{ display: "flex", gap: 10, alignItems: "center", minWidth: 0 }}>
-                    <span className="goal-icon">
+                    <span className={`goal-icon tile ${["c-coral", "c-teal", "c-sun", "c-violet", "c-green"][data.goals.indexOf(g) % 5]}`}>
                       <Icon name={g.icon} />
                     </span>
                     <h3 style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{g.name}</h3>
@@ -96,7 +96,7 @@ export default function Metas() {
                   </div>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8, gap: 8 }}>
-                  <span style={{ fontSize: 22, fontWeight: 700 }}>{money(g.saved)}</span>
+                  <span style={{ fontSize: 26, fontWeight: 900 }}>{money(g.saved)}</span>
                   <span className="small muted">de {money(g.target)}</span>
                 </div>
                 <Progress value={g.saved} max={g.target} />
